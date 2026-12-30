@@ -1,157 +1,201 @@
 import {
-  BarChart3,
-  Bell,
+  ArrowRight,
   Briefcase,
-  CheckCircle2,
+  Calendar,
   Moon,
-  Sparkles,
   Sun,
+  Trophy,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import AuthHeroIllustration from './AuthHeroIllustration';
-
-const FEATURES = [
-  {
-    icon: Briefcase,
-    title: 'Clear Pipeline',
-    desc: 'Applied → Interview → Selected → Rejected',
-    delay: '120ms',
-  },
-  {
-    icon: BarChart3,
-    title: 'Visual Analytics',
-    desc: 'Interactive donut & monthly bar charts',
-    delay: '220ms',
-  },
-  {
-    icon: Bell,
-    title: 'Follow-up Alerts',
-    desc: 'Smart reminders for 7+ day old applications',
-    delay: '320ms',
-  },
-];
 
 const AuthLayout = ({ title, subtitle, children }) => {
   const { darkMode, toggleTheme } = useTheme();
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
-      {/* Left Hero Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:col-span-6 xl:col-span-7 relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 text-white px-9 py-6 xl:px-12 xl:py-7 flex-col justify-between">
-        {/* Subtle decorative grid & glowing blobs */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-          }}
-        />
-        <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-violet-400/30 blur-3xl animate-float-slow" />
-        <div className="pointer-events-none absolute -bottom-24 -left-16 w-96 h-96 rounded-full bg-sky-400/25 blur-3xl animate-float-slow-reverse" />
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden relative bg-[#f4f8ff] dark:bg-slate-950 transition-colors duration-200 flex items-center">
+      {/* Subtle decorative pale blue blobs */}
+      <div className="pointer-events-none absolute -top-28 left-[42%] w-80 h-80 rounded-full bg-blue-200/45 dark:bg-blue-900/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -right-20 w-96 h-96 rounded-full bg-sky-200/45 dark:bg-indigo-900/20 blur-3xl" />
 
-        {/* Brand */}
-        <div className="relative z-10 flex items-center gap-3 animate-fade-up shrink-0">
-          <div className="relative w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg">
-            <Briefcase className="w-5 h-5 text-white" />
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-indigo-700">
-              <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
-            </span>
-          </div>
-          <div>
-            <span className="text-lg font-bold tracking-tight">JobTrack</span>
-            <p className="text-[11px] text-indigo-200 leading-tight">MERN Job Application Tracker</p>
-          </div>
-        </div>
+      {/* Top-right Theme Toggle */}
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={darkMode ? 'Light mode' : 'Dark mode'}
+        className="absolute top-4 right-4 z-30 p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 shadow-sm transition-all cursor-pointer active:scale-95"
+      >
+        {darkMode ? (
+          <Sun className="w-4.5 h-4.5 text-amber-400" />
+        ) : (
+          <Moon className="w-4.5 h-4.5" />
+        )}
+      </button>
 
-        {/* Hero Copy, Compact Feature Grid & SVG Illustration */}
-        <div className="relative z-10 max-w-xl space-y-5 xl:space-y-6 my-auto py-3">
-          <div className="animate-fade-up" style={{ animationDelay: '60ms' }}>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/15 backdrop-blur-md border border-white/20 text-indigo-100 mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              Stay organized. Land faster.
-            </span>
-            <h2 className="text-3xl xl:text-4xl font-bold tracking-tight leading-tight">
-              Every application.{' '}
-              <span className="text-indigo-200">One clear pipeline.</span>
-            </h2>
-            <p className="mt-2.5 text-sm xl:text-[15px] text-indigo-100/90 leading-relaxed max-w-lg">
-              Track companies, salaries, interview rounds, and follow-ups in a fast,
-              distraction-free dashboard built for your job search.
-            </p>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-5 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center lg:h-full">
+        {/* Left Hero Column (Desktop) */}
+        <section className="hidden lg:flex lg:col-span-7 flex-col justify-between h-full py-3">
+          {/* Brand Header */}
+          <div className="flex items-center gap-3 animate-fade-up shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#0b63e5] text-white flex items-center justify-center shadow-md shadow-blue-500/25">
+              <Briefcase className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-2xl font-extrabold tracking-tight leading-none">
+                <span className="text-slate-900 dark:text-white">Job</span>
+                <span className="text-[#0b63e5]">Track</span>
+              </div>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">
+                Track • Manage • Get Hired
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
-            {FEATURES.map(({ icon: Icon, title: featTitle, desc, delay }) => (
+          {/* Illustration + Floating Stat Cards */}
+          <div className="relative flex-1 flex items-center justify-center min-h-0 my-1">
+            <div className="relative w-full max-w-[540px] xl:max-w-[600px]">
+              {/* Developer Illustration */}
+              <img
+                src="/auth-illustration.jpg"
+                alt="Developer tracking job applications on a laptop"
+                className={`w-full h-auto max-h-[430px] object-contain mx-auto select-none transition-all ${
+                  darkMode
+                    ? 'rounded-3xl ring-1 ring-slate-700/60 shadow-2xl'
+                    : 'mix-blend-multiply'
+                }`}
+              />
+
+              {/* Floating Card 1: Job Applications */}
               <div
-                key={featTitle}
-                style={{ animationDelay: delay }}
-                className="animate-fade-up flex flex-col gap-2 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 hover:bg-white/15 transition-colors"
+                style={{ animationDelay: '100ms' }}
+                className="animate-fade-up hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/8 absolute top-[8%] left-[2%] -rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
               >
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 text-white" />
-                  </div>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center shrink-0">
+                  <Briefcase className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-white">{featTitle}</p>
-                  <p className="text-[11px] text-indigo-200 leading-snug mt-0.5">{desc}</p>
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
+                    Job Applications
+                  </p>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="text-lg font-extrabold text-slate-900 dark:text-white leading-none">
+                      12
+                    </span>
+                    <span className="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
+                      <ArrowRight className="w-2.5 h-2.5" />
+                    </span>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
 
-          {/* Custom Inline SVG Pipeline & Analytics Preview */}
-          <AuthHeroIllustration />
-        </div>
+              {/* Floating Card 2: Interviews */}
+              <div
+                style={{ animationDelay: '220ms' }}
+                className="animate-fade-up hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/8 absolute top-[2%] left-[44%] rotate-3 hover:rotate-0 hover:scale-105 transition-transform duration-300"
+              >
+                <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-[#0b63e5] dark:text-indigo-400 flex items-center justify-center shrink-0">
+                  <Calendar className="w-4.5 h-4.5" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
+                    Interviews
+                  </p>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="text-lg font-extrabold text-slate-900 dark:text-white leading-none">
+                      3
+                    </span>
+                    <span className="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
+                      <ArrowRight className="w-2.5 h-2.5" />
+                    </span>
+                  </div>
+                </div>
+              </div>
 
-        {/* Footer note */}
-        <p className="relative z-10 text-xs text-indigo-200/80 shrink-0">
-          Built with React, Node.js, Express, MongoDB Atlas &amp; CodeZero
-        </p>
-      </aside>
-
-      {/* Right Form Panel */}
-      <main className="lg:col-span-6 xl:col-span-5 relative overflow-y-auto bg-dashboard-grid flex items-center justify-center p-5 sm:p-8">
-        {/* Top-right Theme Toggle */}
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-          title={darkMode ? 'Light mode' : 'Dark mode'}
-          className="absolute top-5 right-5 z-20 p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-xs transition-all cursor-pointer active:scale-95"
-        >
-          {darkMode ? (
-            <Sun className="w-4.5 h-4.5 text-amber-400" />
-          ) : (
-            <Moon className="w-4.5 h-4.5" />
-          )}
-        </button>
-
-        {/* Subtle background glow for mobile/right side */}
-        <div className="pointer-events-none absolute -top-24 -left-24 w-64 h-64 rounded-full bg-indigo-300/25 dark:bg-indigo-600/20 blur-3xl animate-float-slow lg:hidden" />
-
-        <div className="relative z-10 w-full max-w-md animate-modal-in">
-          {/* Mobile Brand Header */}
-          <div className="flex flex-col items-center text-center mb-7">
-            <div className="lg:hidden relative w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md mb-3">
-              <Briefcase className="w-6 h-6" />
-              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-slate-950" />
+              {/* Floating Card 3: Offers */}
+              <div
+                style={{ animationDelay: '340ms' }}
+                className="animate-fade-up hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-amber-100 dark:border-slate-700 shadow-lg shadow-blue-900/8 absolute top-[18%] right-[1%] rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
+              >
+                <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                  <Trophy className="w-4.5 h-4.5" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
+                    Offers
+                  </p>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="text-lg font-extrabold text-slate-900 dark:text-white leading-none">
+                      1
+                    </span>
+                    <span className="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
+                      <ArrowRight className="w-2.5 h-2.5" />
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              {title}
-            </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">{subtitle}</p>
           </div>
 
-          <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-lg shadow-slate-200/60 dark:shadow-black/30 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+          {/* Bottom Tagline */}
+          <div className="animate-fade-up shrink-0 pb-1" style={{ animationDelay: '160ms' }}>
+            <h2 className="text-3xl xl:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+              Your Career Journey,
+              <br />
+              Now{' '}
+              <span className="relative inline-block text-[#0b63e5]">
+                Organized!
+                <svg
+                  viewBox="0 0 180 12"
+                  fill="none"
+                  className="absolute -bottom-1 left-0 w-full h-3"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8.5C48 2.5 128 2.5 177 8.5"
+                    stroke="#38bdf8"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h2>
+          </div>
+        </section>
+
+        {/* Right Form Column */}
+        <main className="lg:col-span-5 flex flex-col items-center justify-center w-full">
+          {/* Mobile Brand Header */}
+          <div className="lg:hidden flex items-center gap-2.5 mb-5">
+            <div className="w-10 h-10 rounded-xl bg-[#0b63e5] text-white flex items-center justify-center shadow-md shadow-blue-500/25">
+              <Briefcase className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xl font-extrabold tracking-tight leading-none">
+                <span className="text-slate-900 dark:text-white">Job</span>
+                <span className="text-[#0b63e5]">Track</span>
+              </div>
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Track • Manage • Get Hired
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full max-w-[420px] animate-modal-in bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-blue-950/8 dark:shadow-black/40 border border-slate-200/70 dark:border-slate-800 p-7 sm:p-9">
+            <div className="text-center mb-6">
+              <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-white">
+                {title}
+              </h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-snug">
+                {subtitle}
+              </p>
+            </div>
+
             {children}
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 };
 
 export default AuthLayout;
-
