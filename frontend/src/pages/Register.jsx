@@ -12,7 +12,6 @@ import {
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import AuthLayout from '../components/AuthLayout';
-import LoadingScreen from '../components/LoadingScreen';
 
 const Register = () => {
   const { register } = useAuth();
@@ -52,17 +51,10 @@ const Register = () => {
   };
 
   return (
-    <>
-      {submitting && (
-        <LoadingScreen
-          title="Creating your account..."
-          subtitle="Setting up your JobTrack dashboard"
-        />
-      )}
-      <AuthLayout
-        title="Create Account"
-        subtitle="Start organizing your job applications in seconds."
-      >
+    <AuthLayout
+      title="Create Account"
+      subtitle="Start organizing your job applications in seconds."
+    >
       {error && (
         <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm">
           {error}
@@ -153,8 +145,7 @@ const Register = () => {
           Login
         </Link>
       </p>
-      </AuthLayout>
-    </>
+    </AuthLayout>
   );
 };
 

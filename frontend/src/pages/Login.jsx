@@ -12,7 +12,6 @@ import {
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import AuthLayout from '../components/AuthLayout';
-import LoadingScreen from '../components/LoadingScreen';
 
 const DEMO_EMAIL = 'demo@jobtrack.app';
 const DEMO_PASSWORD = 'DemoUser123';
@@ -65,17 +64,10 @@ const Login = () => {
   };
 
   return (
-    <>
-      {(submitting || demoLoading) && (
-        <LoadingScreen
-          title={demoLoading ? 'Launching Demo Workspace...' : 'Signing you in...'}
-          subtitle="Fetching your job pipeline & analytics"
-        />
-      )}
-      <AuthLayout
-        title="Welcome Back!"
-        subtitle="Login to track your job applications and never miss an opportunity."
-      >
+    <AuthLayout
+      title="Welcome Back!"
+      subtitle="Login to track your job applications and never miss an opportunity."
+    >
       {error && (
         <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm">
           {error}
@@ -185,8 +177,7 @@ const Login = () => {
           Register
         </Link>
       </p>
-      </AuthLayout>
-    </>
+    </AuthLayout>
   );
 };
 
