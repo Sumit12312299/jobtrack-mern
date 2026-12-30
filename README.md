@@ -9,6 +9,7 @@ A full-stack **MERN** web application built to track job applications, monitor i
 - **Full CRUD** — Add, edit, and delete job applications (company, role, salary, location, status, applied date, job URL, and notes).
 - **Quick Status Updates** — Change application status directly from the dashboard table.
 - **Search, Filter & Sort** — Search by company, role, or location; filter by status; sort by newest, oldest, or company name.
+- **CSV Export** — Download the currently filtered job applications list as a formatted CSV file directly from the dashboard.
 - **Responsive UI** — Desktop table view and mobile card layout styled with Tailwind CSS.
 
 ## Tech Stack
@@ -117,11 +118,25 @@ Frontend runs at `http://localhost:5173`.
 
 ## Code0 AI Development Log
 
-> Add 3–5 genuine activities performed with the **Code0 VS Code Extension** below before submitting.
+Genuine development activities completed using the **CodeZero AI IDE (`frigga.code0`)** VS Code extension on this repository (provider: OpenRouter · free):
 
-1. *Activity 1:* (Describe prompt/task & result)
-2. *Activity 2:* (Describe prompt/task & result)
-3. *Activity 3:* (Describe prompt/task & result)
+1. **Export to CSV Feature (`frontend/src/pages/Dashboard.jsx`)**
+   - *Prompt:* "Add an Export to CSV button on `frontend/src/pages/Dashboard.jsx` that downloads the currently displayed job applications as a CSV file."
+   - *Outcome:* Added an **Export to CSV** button next to "Add Application" that exports active search/filter/sort results with proper CSV quoting/escaping (`Company, Role, Status, Applied Date, Salary, Location, Job URL, Notes`) as `job-applications-YYYY-MM-DD.csv`, and verified `npm run build`. (`3m 17s · 199k tokens · 17 tools`)
+
+   ![Code0 Activity 1 - Export to CSV](screenshots/code0-activity-1.png)
+
+2. **Client-Side URL Validation (`frontend/src/components/ApplicationModal.jsx`)**
+   - *Prompt:* "Add client-side validation in `frontend/src/components/ApplicationModal.jsx` so that Job Posting URL (if provided) must start with `http://` or `https://`."
+   - *Outcome:* Added `/^https?:\/\//` check inside `handleSubmit` before submitting the form (optional field remains valid when empty), and verified `npm run build` exits with code `0`. (`3m 39s · 117k tokens · 7 tools`)
+
+   ![Code0 Activity 2 - URL Validation](screenshots/code0-activity-2.png)
+
+3. **Backend Edge-Case & Validation Review (`backend/controllers/applicationController.js`)**
+   - *Prompt:* "Review `backend/controllers/applicationController.js` for edge cases and suggest input validation improvements without modifying files yet."
+   - *Outcome:* Identified actionable validation improvements including trimming `company`/`role` before empty checks, upfront `status` validation against `STATUS_VALUES`, `appliedDate` validity check, backend `jobUrl` format validation matching the frontend, pagination for `getApplications`, and explicit handling of unknown `sort` parameters.
+
+   ![Code0 Activity 3 - Backend Code Review](screenshots/code0-activity-3.png)
 
 ## Screenshots
 

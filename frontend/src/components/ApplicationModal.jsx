@@ -64,6 +64,10 @@ const ApplicationModal = ({ isOpen, onClose, onSave, initialData, saving }) => {
       setError('Company name and job role are required.');
       return;
     }
+    if (form.jobUrl.trim() && !/^https?:\/\//.test(form.jobUrl.trim())) {
+      setError('Job Posting URL must start with http:// or https://');
+      return;
+    }
     try {
       await onSave(form);
     } catch (err) {

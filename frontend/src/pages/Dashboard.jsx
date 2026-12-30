@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Briefcase,
   Calendar,
+  Download,
   ExternalLink,
   IndianRupee,
   Loader2,
@@ -138,6 +139,55 @@ const Dashboard = () => {
     }
   };
 
+  const downloadCsv = () => {
+    if (!applications.length) return;
+    const headers = [
+      'Company',
+      'Role',
+      'Status',
+      'Applied Date',
+      'Salary',
+      'Location',
+      'Job URL',
+      'Notes',
+    ];
+    const rows = applications.map((app) => [
+      app.company || '',
+      app.role || '',
+      app.status || '',
+      app.appliedDate ? formatDate(app.appliedDate) : '—',
+      app.salary || '',
+      app.location || '',
+      app.jobUrl || '',
+      app.notes || '',
+    ]);
+    const csvContent = [
+      headers.join(','),
+      ...rows.map((row) =>
+        row
+          .map((cell) => {
+            const str = String(cell);
+            if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+              return `"${str.replace(/"/g, '""')}"`;
+            }
+            return str;
+          })
+          .join(',')
+      ),
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `job-applications-${new Date().toISOString().slice(0, 10)}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
@@ -152,13 +202,22 @@ const Dashboard = () => {
             </p>
           </div>
 
-          <button
-            onClick={handleOpenAdd}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            Add Application
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={handleOpenAdd}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              Add Application
+            </button>
+            <button
+              onClick={downloadCsv}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              Export to CSV
+            </button>
+          </div>
         </div>
 
         {/* Statistics Cards */}
