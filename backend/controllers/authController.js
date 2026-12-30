@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const Application = require('../models/Application');
 
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -91,5 +92,80 @@ const getMe = async (req, res) => {
   });
 };
 
-module.exports = { registerUser, loginUser, getMe };
+// @desc    Change password for current user
+// @route   PUT /api/auth/password
+// @access  Private
+const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res
+        .status(400)
+        .json({ message: 'Please provide both current and new password' });
+    }
+
+    if (newPassword.length < 6) {
+      return res
+        .status(400)
+        .json({ message: 'New password must be at least 6 characters long' });
+    }
+
+    const user = await User.findById(req.user._id).select('+password');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    if (user.email === 'demo@jobtrack.app') {
+      return res
+        .status(403)
+        .json({ message: 'Password cannot be changed for the shared demo account' });
+    }
+
+    const isMatch = await user.matchPassword(currentPassword);
+    if (!isMatch) {
+      return res.status(401).json({ message: 'Current password is incorrect' });
+    }
+
+    user.password = newPassword;
+    await user.save();
+
+    res.json({ message: 'Password updated successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to update password' });
+  }
+};
+
+// @desc    Delete current user and all associated applications
+// @route   DELETE /api/auth/me
+// @access  Private
+const deleteAccount = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    if (user.email === 'demo@jobtrack.app') {
+      return res
+        .status(403)
+        .json({ message: 'The shared demo account cannot be deleted' });
+    }
+
+    await Application.deleteMany({ user: user._id });
+    await User.findByIdAndDelete(user._id);
+
+    res.json({ message: 'Account and all applications deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to delete account' });
+  }
+};
+
+module.exports = {
+  registerUser,
+  loginUser,
+  getMe,
+  changePassword,
+  deleteAccount,
+};
 

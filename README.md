@@ -16,6 +16,7 @@ A full-stack **MERN** web application built to track job applications, monitor i
 - **Analytics Charts** — Interactive status breakdown donut chart and applications-by-month bar chart powered by Recharts.
 - **Interviews & Follow-ups Calendar** — Dedicated `/interviews` page with a monthly application calendar, active interview timeline, 7+ day follow-up reminders, and one-click **"Copy Follow-up Email"** templates.
 - **AI Career Tools** — Dedicated `/ai-tools` page with a Cover Letter / Follow-up / Thank-You Email generator (auto-fills from saved applications) and a Resume vs. Job Description Keyword Matcher showing match score % and missing skills.
+- **Profile & Settings** — Dedicated `/profile` page with account overview, editable weekly application goal with progress bar, secure password change (`PUT /api/auth/password`), full CSV backup export, and account deletion (`DELETE /api/auth/me`).
 - **Toast Notifications** — Real-time feedback for add, edit, delete, status change, and CSV export actions.
 - **JWT Authentication** — Secure user registration and login powered by `bcryptjs` and JSON Web Tokens.
 - **Full CRUD & Validation** — Add, edit, and delete job applications with both client-side and server-side validation (trimmed required fields, valid status enum, valid dates, and `http://`/`https://` URL checks).

@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   LogOut,
   Moon,
+  Settings,
   Sparkles,
   Sun,
 } from 'lucide-react';
@@ -276,7 +277,15 @@ const Navbar = ({ applications = [], onSelectFollowUp }) => {
                       {user.email}
                     </p>
                   </div>
-                  <div className="p-1.5">
+                  <div className="p-1.5 space-y-0.5">
+                    <Link
+                      to="/profile"
+                      onClick={() => setProfileOpen(false)}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <Settings className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                      <span>Profile &amp; Settings</span>
+                    </Link>
                     <button
                       type="button"
                       onClick={logout}
