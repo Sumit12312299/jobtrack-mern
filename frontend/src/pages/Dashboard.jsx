@@ -242,7 +242,18 @@ const Dashboard = () => {
         />
 
         {/* Analytics Charts */}
-        <AnalyticsCharts stats={stats} applications={applications} />
+        <AnalyticsCharts
+          stats={stats}
+          applications={applications}
+          isFiltered={Boolean(search.trim()) || statusFilter !== 'All'}
+          filterLabel={
+            statusFilter !== 'All' && search.trim()
+              ? `${statusFilter} · Filtered`
+              : statusFilter !== 'All'
+                ? `Filtered: ${statusFilter}`
+                : 'Filtered view'
+          }
+        />
 
         {/* Search & Filter Toolbar */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row gap-3">

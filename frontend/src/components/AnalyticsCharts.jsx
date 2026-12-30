@@ -21,7 +21,7 @@ const STATUS_COLORS = {
   Rejected: '#f43f5e',
 };
 
-const AnalyticsCharts = ({ stats, applications }) => {
+const AnalyticsCharts = ({ stats, applications, isFiltered = false, filterLabel = '' }) => {
   const statusData = useMemo(
     () =>
       ['Applied', 'Interview', 'Selected', 'Rejected']
@@ -102,14 +102,23 @@ const AnalyticsCharts = ({ stats, applications }) => {
 
       {/* Applications Over Time Bar Chart */}
       <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-            <BarChart3 className="w-4 h-4" />
+        <div className="flex items-start justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <BarChart3 className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900">Applications by Month</h3>
+              <p className="text-xs text-slate-500">
+                {isFiltered ? 'Reflecting active search / status filter' : 'All applications (up to last 6 months)'}
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">Applications by Month</h3>
-            <p className="text-xs text-slate-500">Recent activity (up to last 6 months)</p>
-          </div>
+          {isFiltered && (
+            <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-200">
+              {filterLabel || 'Filtered view'}
+            </span>
+          )}
         </div>
 
         <div className="h-56">
@@ -150,3 +159,4 @@ const AnalyticsCharts = ({ stats, applications }) => {
 };
 
 export default AnalyticsCharts;
+
