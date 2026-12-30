@@ -22,6 +22,36 @@ import ConfirmModal from '../components/ConfirmModal';
 
 const STATUS_FILTERS = ['All', 'Applied', 'Interview', 'Selected', 'Rejected'];
 
+const STATUS_SELECT_STYLES = {
+  Applied:
+    'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30',
+  Interview:
+    'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
+  Selected:
+    'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+  Rejected:
+    'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30',
+};
+
+const AVATAR_PALETTE = [
+  'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300',
+  'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300',
+  'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+  'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
+  'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300',
+  'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300',
+];
+
+const getCompanyAvatarClass = (name = '') => {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return AVATAR_PALETTE[Math.abs(hash) % AVATAR_PALETTE.length];
+};
+
+const getCompanyInitial = (name = '') => (name.trim()[0] || '?').toUpperCase();
+
 const formatDate = (dateStr) => {
   if (!dateStr) return '—';
   return new Date(dateStr).toLocaleDateString('en-IN', {
@@ -359,27 +389,36 @@ const Dashboard = () => {
                     {applications.map((app) => (
                       <tr key={app._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                         <td className="py-4 px-5">
-                          <div className="flex items-center gap-2">
-                            <span className="font-semibold text-slate-900 dark:text-white">{app.company}</span>
-                            {app.jobUrl && (
-                              <a
-                                href={app.jobUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"
-                                title="Open job posting"
-                              >
-                                <ExternalLink className="w-3.5 h-3.5" />
-                              </a>
-                            )}
-                          </div>
-                          <div className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">{app.role}</div>
-                          {app.location && (
-                            <div className="inline-flex items-center gap-1 text-xs text-slate-400 mt-1">
-                              <MapPin className="w-3 h-3" />
-                              {app.location}
+                          <div className="flex items-start gap-3">
+                            <span
+                              className={`w-9 h-9 rounded-xl text-sm font-bold flex items-center justify-center shrink-0 mt-0.5 ${getCompanyAvatarClass(app.company)}`}
+                            >
+                              {getCompanyInitial(app.company)}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="font-semibold text-slate-900 dark:text-white">{app.company}</span>
+                                {app.jobUrl && (
+                                  <a
+                                    href={app.jobUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"
+                                    title="Open job posting"
+                                  >
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                  </a>
+                                )}
+                              </div>
+                              <div className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">{app.role}</div>
+                              {app.location && (
+                                <div className="inline-flex items-center gap-1 text-xs text-slate-400 mt-1">
+                                  <MapPin className="w-3 h-3" />
+                                  {app.location}
+                                </div>
+                              )}
                             </div>
-                          )}
+                          </div>
                         </td>
                         <td className="py-4 px-5 text-sm text-slate-700 dark:text-slate-300">
                           {app.salary || <span className="text-slate-400">—</span>}
@@ -392,7 +431,7 @@ const Dashboard = () => {
                             value={app.status}
                             onChange={(e) => handleQuickStatusChange(app, e.target.value)}
                             aria-label={`Change status for ${app.company}`}
-                            className="text-xs font-semibold rounded-full px-2.5 py-1 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                            className={`text-xs font-semibold rounded-full px-3 py-1 border focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer transition-colors ${STATUS_SELECT_STYLES[app.status] || 'bg-slate-100 text-slate-700 border-slate-200'}`}
                           >
                             {['Applied', 'Interview', 'Selected', 'Rejected'].map((s) => (
                               <option key={s} value={s}>
@@ -434,21 +473,28 @@ const Dashboard = () => {
                   className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="font-semibold text-slate-900 dark:text-white truncate">{app.company}</h3>
-                        {app.jobUrl && (
-                          <a
-                            href={app.jobUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 shrink-0"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <span
+                        className={`w-9 h-9 rounded-xl text-sm font-bold flex items-center justify-center shrink-0 ${getCompanyAvatarClass(app.company)}`}
+                      >
+                        {getCompanyInitial(app.company)}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <h3 className="font-semibold text-slate-900 dark:text-white truncate">{app.company}</h3>
+                          {app.jobUrl && (
+                            <a
+                              href={app.jobUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 shrink-0"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                        </div>
+                        <p className="text-sm text-slate-600 dark:text-slate-300 truncate">{app.role}</p>
                       </div>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 truncate">{app.role}</p>
                     </div>
                     <StatusBadge status={app.status} />
                   </div>
@@ -500,6 +546,10 @@ const Dashboard = () => {
           </>
         )}
       </main>
+
+      <footer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400 dark:text-slate-500">
+        JobTrack · Built with MERN Stack &amp; CodeZero
+      </footer>
 
       <ApplicationModal
         isOpen={modalOpen}
