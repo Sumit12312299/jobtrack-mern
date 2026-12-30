@@ -128,7 +128,14 @@ Frontend runs at `http://localhost:5173`.
 ### Dashboard
 ![JobTrack Dashboard](screenshots/dashboard.png)
 
-> Optionally add `screenshots/add-modal.png`, `screenshots/login.png`, and `screenshots/mobile.png`.
+### Add Application Modal
+![Add Application Modal](screenshots/add-modal.jpg)
+
+### Login Page (Desktop)
+![Login Page Desktop](screenshots/login.jpg)
+
+### Responsive Mobile View
+<img src="screenshots/mobile.png" alt="JobTrack Mobile View" width="320" />
 
 ## License
 
