@@ -2,6 +2,14 @@
 
 A full-stack **MERN** web application built to track job applications, monitor interview stages, and manage your job search efficiently.
 
+## Live Demo
+
+- **Frontend (Vercel):** [https://jobtrack-mern-pi.vercel.app](https://jobtrack-mern-pi.vercel.app)
+- **Backend API (Render):** [https://jobtrack-api-9ha0.onrender.com/api/health](https://jobtrack-api-9ha0.onrender.com/api/health)
+- **Demo Account:** Click **"Try Demo Account"** on the login page (`demo@jobtrack.app` / `DemoUser123`)
+
+> *Note: The free Render backend may take ~30–50 seconds to wake up on the very first request after inactivity.*
+
 ## Features
 
 - **Dashboard & Statistics** — View total applications and counts across `Applied`, `Interview`, `Selected`, and `Rejected` statuses (click any card to filter).
