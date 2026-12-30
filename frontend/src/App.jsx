@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import Interviews from './pages/Interviews';
 
 const PublicOnlyRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -52,6 +53,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/interviews"
+              element={
+                <ProtectedRoute>
+                  <Interviews />
                 </ProtectedRoute>
               }
             />

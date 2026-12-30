@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Bell,
+  CalendarDays,
   ChevronDown,
   Clock,
+  LayoutDashboard,
   LogOut,
   Moon,
   Sun,
@@ -27,6 +30,7 @@ const daysSince = (dateStr) => {
 const Navbar = ({ applications = [], onSelectFollowUp }) => {
   const { user, logout } = useAuth();
   const { darkMode, toggleTheme } = useTheme();
+  const location = useLocation();
 
   const [scrolled, setScrolled] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
@@ -88,7 +92,7 @@ const Navbar = ({ applications = [], onSelectFollowUp }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand with custom JobTrack SVG logo */}
-        <div className="group flex items-center gap-2.5 select-none">
+        <Link to="/dashboard" className="group flex items-center gap-2.5 select-none shrink-0">
           <div className="transition-transform duration-200 group-hover:scale-105">
             <Logo size={38} className="shadow-sm rounded-[10px]" />
           </div>
@@ -101,7 +105,38 @@ const Navbar = ({ applications = [], onSelectFollowUp }) => {
               Job Application Tracker
             </p>
           </div>
-        </div>
+        </Link>
+
+        {/* Center Navigation Tabs */}
+        <nav className="flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+          <Link
+            to="/dashboard"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              location.pathname === '/dashboard'
+                ? 'bg-white dark:bg-slate-900 text-[#0b63e5] dark:text-blue-400 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            <span className="hidden sm:inline">Dashboard</span>
+          </Link>
+          <Link
+            to="/interviews"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              location.pathname === '/interviews'
+                ? 'bg-white dark:bg-slate-900 text-[#0b63e5] dark:text-blue-400 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <CalendarDays className="w-4 h-4" />
+            <span className="hidden sm:inline">Interviews</span>
+            {followUps.length > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-500 text-white leading-tight">
+                {followUps.length}
+              </span>
+            )}
+          </Link>
+        </nav>
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
