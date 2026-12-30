@@ -2,7 +2,14 @@ const mongoose = require('mongoose');
 const Application = require('../models/Application');
 const { STATUS_VALUES } = Application;
 
-// @desc    Get all applications for logged-in user (supports search & status filter)
+const URL_REGEX = /^https?:\/\/.+/i;
+
+const parseValidDate = (value) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+// @desc    Get all applications for logged-in user (supports search, status filter & sort)
 // @route   GET /api/applications
 // @access  Private
 const getApplications = async (req, res) => {
@@ -10,7 +17,12 @@ const getApplications = async (req, res) => {
     const { search, status, sort = 'newest' } = req.query;
     const query = { user: req.user._id };
 
-    if (status && status !== 'All' && STATUS_VALUES.includes(status)) {
+    if (status && status !== 'All') {
+      if (!STATUS_VALUES.includes(status)) {
+        return res.status(400).json({
+          message: `Invalid status filter. Allowed: ${STATUS_VALUES.join(', ')}`,
+        });
+      }
       query.status = status;
     }
 
@@ -99,20 +111,42 @@ const createApplication = async (req, res) => {
   try {
     const { company, role, salary, location, status, appliedDate, jobUrl, notes } = req.body;
 
-    if (!company || !role) {
+    const cleanCompany = typeof company === 'string' ? company.trim() : '';
+    const cleanRole = typeof role === 'string' ? role.trim() : '';
+
+    if (!cleanCompany || !cleanRole) {
       return res.status(400).json({ message: 'Company and role are required' });
+    }
+
+    const cleanStatus = status || 'Applied';
+    if (!STATUS_VALUES.includes(cleanStatus)) {
+      return res.status(400).json({
+        message: `Status must be one of: ${STATUS_VALUES.join(', ')}`,
+      });
+    }
+
+    const cleanDate = appliedDate ? parseValidDate(appliedDate) : new Date();
+    if (!cleanDate) {
+      return res.status(400).json({ message: 'Please provide a valid appliedDate' });
+    }
+
+    const cleanJobUrl = typeof jobUrl === 'string' ? jobUrl.trim() : '';
+    if (cleanJobUrl && !URL_REGEX.test(cleanJobUrl)) {
+      return res.status(400).json({
+        message: 'Job Posting URL must start with http:// or https://',
+      });
     }
 
     const application = await Application.create({
       user: req.user._id,
-      company: company.trim(),
-      role: role.trim(),
-      salary: salary ? salary.trim() : '',
-      location: location ? location.trim() : '',
-      status: status || 'Applied',
-      appliedDate: appliedDate ? new Date(appliedDate) : new Date(),
-      jobUrl: jobUrl ? jobUrl.trim() : '',
-      notes: notes ? notes.trim() : '',
+      company: cleanCompany,
+      role: cleanRole,
+      salary: typeof salary === 'string' ? salary.trim() : '',
+      location: typeof location === 'string' ? location.trim() : '',
+      status: cleanStatus,
+      appliedDate: cleanDate,
+      jobUrl: cleanJobUrl,
+      notes: typeof notes === 'string' ? notes.trim() : '',
     });
 
     res.status(201).json(application);
@@ -144,25 +178,53 @@ const updateApplication = async (req, res) => {
       return res.status(404).json({ message: 'Application not found' });
     }
 
-    const allowedFields = [
-      'company',
-      'role',
-      'salary',
-      'location',
-      'status',
-      'appliedDate',
-      'jobUrl',
-      'notes',
-    ];
+    if (req.body.company !== undefined) {
+      const cleanCompany = typeof req.body.company === 'string' ? req.body.company.trim() : '';
+      if (!cleanCompany) {
+        return res.status(400).json({ message: 'Company name cannot be empty' });
+      }
+      application.company = cleanCompany;
+    }
 
-    for (const field of allowedFields) {
+    if (req.body.role !== undefined) {
+      const cleanRole = typeof req.body.role === 'string' ? req.body.role.trim() : '';
+      if (!cleanRole) {
+        return res.status(400).json({ message: 'Job role cannot be empty' });
+      }
+      application.role = cleanRole;
+    }
+
+    if (req.body.status !== undefined) {
+      if (!STATUS_VALUES.includes(req.body.status)) {
+        return res.status(400).json({
+          message: `Status must be one of: ${STATUS_VALUES.join(', ')}`,
+        });
+      }
+      application.status = req.body.status;
+    }
+
+    if (req.body.appliedDate !== undefined) {
+      const cleanDate = parseValidDate(req.body.appliedDate);
+      if (!cleanDate) {
+        return res.status(400).json({ message: 'Please provide a valid appliedDate' });
+      }
+      application.appliedDate = cleanDate;
+    }
+
+    if (req.body.jobUrl !== undefined) {
+      const cleanJobUrl = typeof req.body.jobUrl === 'string' ? req.body.jobUrl.trim() : '';
+      if (cleanJobUrl && !URL_REGEX.test(cleanJobUrl)) {
+        return res.status(400).json({
+          message: 'Job Posting URL must start with http:// or https://',
+        });
+      }
+      application.jobUrl = cleanJobUrl;
+    }
+
+    for (const field of ['salary', 'location', 'notes']) {
       if (req.body[field] !== undefined) {
         application[field] =
-          field === 'appliedDate'
-            ? new Date(req.body[field])
-            : typeof req.body[field] === 'string'
-              ? req.body[field].trim()
-              : req.body[field];
+          typeof req.body[field] === 'string' ? req.body[field].trim() : '';
       }
     }
 
@@ -210,4 +272,3 @@ module.exports = {
   updateApplication,
   deleteApplication,
 };
-

@@ -12,9 +12,11 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
+import toast from 'react-hot-toast';
 import api from '../api/axios';
 import Navbar from '../components/Navbar';
 import StatsCards from '../components/StatsCards';
+import AnalyticsCharts from '../components/AnalyticsCharts';
 import StatusBadge from '../components/StatusBadge';
 import ApplicationModal from '../components/ApplicationModal';
 import ConfirmModal from '../components/ConfirmModal';
@@ -105,8 +107,10 @@ const Dashboard = () => {
     try {
       if (editingApp) {
         await api.put(`/applications/${editingApp._id}`, formData);
+        toast.success('Application updated successfully');
       } else {
         await api.post('/applications', formData);
+        toast.success('Application added successfully');
       }
       setModalOpen(false);
       setEditingApp(null);
@@ -119,9 +123,12 @@ const Dashboard = () => {
   const handleQuickStatusChange = async (app, newStatus) => {
     try {
       await api.put(`/applications/${app._id}`, { status: newStatus });
+      toast.success(`Status updated to ${newStatus}`);
       await Promise.all([fetchApplications(), fetchStats()]);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to update status.');
+      const msg = err.response?.data?.message || 'Failed to update status.';
+      setError(msg);
+      toast.error(msg);
     }
   };
 
@@ -130,17 +137,23 @@ const Dashboard = () => {
     setDeleting(true);
     try {
       await api.delete(`/applications/${deleteTarget._id}`);
+      toast.success('Application deleted');
       setDeleteTarget(null);
       await Promise.all([fetchApplications(), fetchStats()]);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to delete application.');
+      const msg = err.response?.data?.message || 'Failed to delete application.';
+      setError(msg);
+      toast.error(msg);
     } finally {
       setDeleting(false);
     }
   };
 
   const downloadCsv = () => {
-    if (!applications.length) return;
+    if (!applications.length) {
+      toast.error('No applications to export');
+      return;
+    }
     const headers = [
       'Company',
       'Role',
@@ -186,6 +199,7 @@ const Dashboard = () => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    toast.success(`Exported ${applications.length} application${applications.length === 1 ? '' : 's'} to CSV`);
   };
 
   return (
@@ -204,18 +218,18 @@ const Dashboard = () => {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
+              onClick={downloadCsv}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-xs transition-colors cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              Export CSV
+            </button>
+            <button
               onClick={handleOpenAdd}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add Application
-            </button>
-            <button
-              onClick={downloadCsv}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer"
-            >
-              <Download className="w-4 h-4" />
-              Export to CSV
             </button>
           </div>
         </div>
@@ -226,6 +240,9 @@ const Dashboard = () => {
           activeStatus={statusFilter}
           onSelectStatus={setStatusFilter}
         />
+
+        {/* Analytics Charts */}
+        <AnalyticsCharts stats={stats} applications={applications} />
 
         {/* Search & Filter Toolbar */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row gap-3">

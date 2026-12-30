@@ -5,8 +5,10 @@ A full-stack **MERN** web application built to track job applications, monitor i
 ## Features
 
 - **Dashboard & Statistics** — View total applications and counts across `Applied`, `Interview`, `Selected`, and `Rejected` statuses (click any card to filter).
+- **Analytics Charts** — Interactive status breakdown donut chart and applications-by-month bar chart powered by Recharts.
+- **Toast Notifications** — Real-time feedback for add, edit, delete, status change, and CSV export actions.
 - **JWT Authentication** — Secure user registration and login powered by `bcryptjs` and JSON Web Tokens.
-- **Full CRUD** — Add, edit, and delete job applications (company, role, salary, location, status, applied date, job URL, and notes).
+- **Full CRUD & Validation** — Add, edit, and delete job applications with both client-side and server-side validation (trimmed required fields, valid status enum, valid dates, and `http://`/`https://` URL checks).
 - **Quick Status Updates** — Change application status directly from the dashboard table.
 - **Search, Filter & Sort** — Search by company, role, or location; filter by status; sort by newest, oldest, or company name.
 - **CSV Export** — Download the currently filtered job applications list as a formatted CSV file directly from the dashboard.
