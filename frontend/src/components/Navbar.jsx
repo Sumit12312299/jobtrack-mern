@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell,
-  Briefcase,
   ChevronDown,
   Clock,
   LogOut,
@@ -10,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import Logo from './Logo';
 
 const getInitials = (name = '') => {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -87,17 +87,15 @@ const Navbar = ({ applications = [], onSelectFollowUp }) => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Brand with subtle hover glow & status dot pulse */}
+        {/* Brand with custom JobTrack SVG logo */}
         <div className="group flex items-center gap-2.5 select-none">
-          <div className="relative w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:shadow-indigo-500/30 group-hover:shadow-md">
-            <Briefcase className="w-5 h-5" />
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-slate-900">
-              <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
-            </span>
+          <div className="transition-transform duration-200 group-hover:scale-105">
+            <Logo size={38} className="shadow-sm rounded-[10px]" />
           </div>
           <div>
-            <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none">
-              JobTrack
+            <h1 className="text-lg font-extrabold tracking-tight leading-none">
+              <span className="text-slate-900 dark:text-white">Job</span>
+              <span className="text-[#0b63e5]">Track</span>
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">
               Job Application Tracker

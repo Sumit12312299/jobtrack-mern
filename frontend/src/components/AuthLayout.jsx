@@ -7,6 +7,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import Logo from './Logo';
 
 const AuthLayout = ({ title, subtitle, children }) => {
   const { darkMode, toggleTheme } = useTheme();
@@ -37,9 +38,7 @@ const AuthLayout = ({ title, subtitle, children }) => {
         <section className="hidden lg:flex lg:col-span-7 xl:col-span-7 flex-col justify-between h-full py-1">
           {/* Brand Header */}
           <div className="flex items-center gap-3.5 animate-fade-up shrink-0">
-            <div className="w-12 h-12 rounded-2xl bg-[#0b63e5] text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
-              <Briefcase className="w-6.5 h-6.5" />
-            </div>
+            <Logo size={48} className="shadow-lg shadow-blue-500/20 rounded-2xl" />
             <div>
               <div className="text-[28px] font-extrabold tracking-tight leading-none">
                 <span className="text-slate-900 dark:text-white">Job</span>
@@ -176,9 +175,7 @@ const AuthLayout = ({ title, subtitle, children }) => {
         <main className="lg:col-span-5 xl:col-span-5 flex flex-col items-center lg:items-end justify-center w-full lg:pr-4 xl:pr-8">
           {/* Mobile Brand Header */}
           <div className="lg:hidden flex items-center gap-2.5 mb-5">
-            <div className="w-10 h-10 rounded-xl bg-[#0b63e5] text-white flex items-center justify-center shadow-md shadow-blue-500/25">
-              <Briefcase className="w-5 h-5" />
-            </div>
+            <Logo size={42} className="shadow-md shadow-blue-500/20 rounded-xl" />
             <div>
               <div className="text-xl font-extrabold tracking-tight leading-none">
                 <span className="text-slate-900 dark:text-white">Job</span>
