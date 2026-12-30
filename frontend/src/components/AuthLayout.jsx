@@ -1,13 +1,43 @@
 import {
   ArrowRight,
-  Briefcase,
-  Calendar,
   Moon,
   Sun,
-  Trophy,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import Logo from './Logo';
+
+const BriefcaseIcon = () => (
+  <svg viewBox="0 0 32 32" fill="none" className="w-7 h-7" aria-hidden="true">
+    <path d="M11 10V8.2A2.2 2.2 0 0 1 13.2 6h5.6A2.2 2.2 0 0 1 21 8.2V10" stroke="#0b63e5" strokeWidth="2.6" strokeLinecap="round" />
+    <rect x="3" y="10" width="26" height="17" rx="4.5" fill="#0b63e5" />
+    <path d="M3 16.5h26" stroke="#60a5fa" strokeWidth="1.6" strokeOpacity="0.65" />
+    <rect x="13" y="14.5" width="6" height="4.5" rx="1.4" fill="#ffffff" />
+  </svg>
+);
+
+const CalendarIcon = () => (
+  <svg viewBox="0 0 32 32" fill="none" className="w-7 h-7" aria-hidden="true">
+    <rect x="4" y="6.5" width="24" height="21" rx="4.5" fill="#eff6ff" stroke="#0b63e5" strokeWidth="2.2" />
+    <path d="M4 11a4.5 4.5 0 0 1 4.5-4.5h15A4.5 4.5 0 0 1 28 11v2.5H4V11Z" fill="#0b63e5" />
+    <path d="M10.5 4v4.5M21.5 4v4.5" stroke="#0b63e5" strokeWidth="2.4" strokeLinecap="round" />
+    <rect x="8.5" y="17" width="3.5" height="3.2" rx="0.9" fill="#0b63e5" />
+    <rect x="14.25" y="17" width="3.5" height="3.2" rx="0.9" fill="#3b82f6" />
+    <rect x="20" y="17" width="3.5" height="3.2" rx="0.9" fill="#93c5fd" />
+    <rect x="8.5" y="21.8" width="3.5" height="3.2" rx="0.9" fill="#3b82f6" />
+    <rect x="14.25" y="21.8" width="3.5" height="3.2" rx="0.9" fill="#0b63e5" />
+  </svg>
+);
+
+const TrophyIcon = () => (
+  <svg viewBox="0 0 32 32" fill="none" className="w-7 h-7" aria-hidden="true">
+    <path d="M9 8H5.5a1 1 0 0 0-1 1v2.2A5.3 5.3 0 0 0 9.8 16.5" stroke="#f59e0b" strokeWidth="2.4" strokeLinecap="round" />
+    <path d="M23 8h3.5a1 1 0 0 1 1 1v2.2a5.3 5.3 0 0 1-5.3 5.3" stroke="#f59e0b" strokeWidth="2.4" strokeLinecap="round" />
+    <path d="M9 5.5h14v7.5a7 7 0 1 1-14 0V5.5Z" fill="#fbbf24" stroke="#d97706" strokeWidth="1.5" />
+    <path d="M12.5 8.5v4.2" stroke="#fef3c7" strokeWidth="2" strokeLinecap="round" />
+    <rect x="14.2" y="19.5" width="3.6" height="4.5" fill="#f59e0b" />
+    <rect x="10" y="24" width="12" height="3.5" rx="1.6" fill="#d97706" />
+  </svg>
+);
 
 const AuthLayout = ({ title, subtitle, children }) => {
   const { darkMode, toggleTheme } = useTheme();
@@ -79,8 +109,8 @@ const AuthLayout = ({ title, subtitle, children }) => {
                 style={{ animationDelay: '100ms' }}
                 className="animate-fade-up hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/10 absolute top-[12%] left-[1%] -rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center shrink-0">
-                  <Briefcase className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50/80 dark:bg-blue-500/15 flex items-center justify-center shrink-0">
+                  <BriefcaseIcon />
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
@@ -102,8 +132,8 @@ const AuthLayout = ({ title, subtitle, children }) => {
                 style={{ animationDelay: '220ms' }}
                 className="animate-fade-up hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/10 absolute top-[3%] left-[38%] rotate-3 hover:rotate-0 hover:scale-105 transition-transform duration-300"
               >
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-[#0b63e5] dark:text-indigo-400 flex items-center justify-center shrink-0">
-                  <Calendar className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50/80 dark:bg-indigo-500/15 flex items-center justify-center shrink-0">
+                  <CalendarIcon />
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
@@ -125,8 +155,8 @@ const AuthLayout = ({ title, subtitle, children }) => {
                 style={{ animationDelay: '340ms' }}
                 className="animate-fade-up hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-amber-100 dark:border-slate-700 shadow-lg shadow-blue-900/10 absolute top-[17%] right-[2%] rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
               >
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
-                  <Trophy className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-amber-50/90 dark:bg-amber-500/15 flex items-center justify-center shrink-0">
+                  <TrophyIcon />
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
