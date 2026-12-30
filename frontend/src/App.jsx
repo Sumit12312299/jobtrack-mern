@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Interviews from './pages/Interviews';
+import AITools from './pages/AITools';
 
 const PublicOnlyRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -61,6 +62,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Interviews />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai-tools"
+              element={
+                <ProtectedRoute>
+                  <AITools />
                 </ProtectedRoute>
               }
             />
