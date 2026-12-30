@@ -5,8 +5,7 @@ const ThemeContext = createContext(null);
 export const ThemeProvider = ({ children }) => {
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('jobtrack_theme');
-    if (saved) return saved === 'dark';
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches || false;
+    return saved === 'dark';
   });
 
   useEffect(() => {
@@ -34,3 +33,4 @@ export const useTheme = () => {
   if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
   return ctx;
 };
+
