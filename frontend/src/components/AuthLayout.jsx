@@ -35,9 +35,9 @@ const AuthLayout = ({ title, subtitle, children }) => {
   const { darkMode, toggleTheme } = useTheme();
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
       {/* Left Hero Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:col-span-6 xl:col-span-7 relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 text-white p-12 flex-col justify-between">
+      <aside className="hidden lg:flex lg:col-span-6 xl:col-span-7 relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 text-white px-9 py-6 xl:px-12 xl:py-7 flex-col justify-between">
         {/* Subtle decorative grid & glowing blobs */}
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -50,52 +50,53 @@ const AuthLayout = ({ title, subtitle, children }) => {
         <div className="pointer-events-none absolute -bottom-24 -left-16 w-96 h-96 rounded-full bg-sky-400/25 blur-3xl animate-float-slow-reverse" />
 
         {/* Brand */}
-        <div className="relative z-10 flex items-center gap-3 animate-fade-up">
-          <div className="relative w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg">
-            <Briefcase className="w-5.5 h-5.5 text-white" />
+        <div className="relative z-10 flex items-center gap-3 animate-fade-up shrink-0">
+          <div className="relative w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg">
+            <Briefcase className="w-5 h-5 text-white" />
             <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-indigo-700">
               <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
             </span>
           </div>
           <div>
-            <span className="text-xl font-bold tracking-tight">JobTrack</span>
-            <p className="text-xs text-indigo-200">MERN Job Application Tracker</p>
+            <span className="text-lg font-bold tracking-tight">JobTrack</span>
+            <p className="text-[11px] text-indigo-200 leading-tight">MERN Job Application Tracker</p>
           </div>
         </div>
 
-        {/* Hero Copy & Floating Pills */}
-        <div className="relative z-10 max-w-lg space-y-8 my-auto py-12">
+        {/* Hero Copy, Compact Feature Grid & SVG Illustration */}
+        <div className="relative z-10 max-w-xl space-y-5 xl:space-y-6 my-auto py-3">
           <div className="animate-fade-up" style={{ animationDelay: '60ms' }}>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/15 backdrop-blur-md border border-white/20 text-indigo-100 mb-5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/15 backdrop-blur-md border border-white/20 text-indigo-100 mb-3">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               Stay organized. Land faster.
             </span>
-            <h2 className="text-4xl xl:text-5xl font-bold tracking-tight leading-tight">
-              Every application.
-              <br />
+            <h2 className="text-3xl xl:text-4xl font-bold tracking-tight leading-tight">
+              Every application.{' '}
               <span className="text-indigo-200">One clear pipeline.</span>
             </h2>
-            <p className="mt-4 text-base text-indigo-100/90 leading-relaxed">
+            <p className="mt-2.5 text-sm xl:text-[15px] text-indigo-100/90 leading-relaxed max-w-lg">
               Track companies, salaries, interview rounds, and follow-ups in a fast,
               distraction-free dashboard built for your job search.
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-3 gap-2.5">
             {FEATURES.map(({ icon: Icon, title: featTitle, desc, delay }) => (
               <div
                 key={featTitle}
                 style={{ animationDelay: delay }}
-                className="animate-fade-up flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 hover:bg-white/15 transition-colors"
+                className="animate-fade-up flex flex-col gap-2 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 hover:bg-white/15 transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-white" />
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-white" />
+                  </div>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">{featTitle}</p>
-                  <p className="text-xs text-indigo-200">{desc}</p>
+                  <p className="text-xs font-semibold text-white">{featTitle}</p>
+                  <p className="text-[11px] text-indigo-200 leading-snug mt-0.5">{desc}</p>
                 </div>
-                <CheckCircle2 className="w-4 h-4 text-emerald-300 ml-auto shrink-0" />
               </div>
             ))}
           </div>
@@ -105,13 +106,13 @@ const AuthLayout = ({ title, subtitle, children }) => {
         </div>
 
         {/* Footer note */}
-        <p className="relative z-10 text-xs text-indigo-200/80">
+        <p className="relative z-10 text-xs text-indigo-200/80 shrink-0">
           Built with React, Node.js, Express, MongoDB Atlas &amp; CodeZero
         </p>
       </aside>
 
       {/* Right Form Panel */}
-      <main className="lg:col-span-6 xl:col-span-5 relative overflow-hidden bg-dashboard-grid flex items-center justify-center p-6 sm:p-10">
+      <main className="lg:col-span-6 xl:col-span-5 relative overflow-y-auto bg-dashboard-grid flex items-center justify-center p-5 sm:p-8">
         {/* Top-right Theme Toggle */}
         <button
           type="button"

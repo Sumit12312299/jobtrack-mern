@@ -1,11 +1,11 @@
 const AuthHeroIllustration = () => {
   return (
-    <div className="relative w-full max-w-md animate-fade-up" style={{ animationDelay: '180ms' }}>
+    <div className="relative w-full max-w-md xl:max-w-lg animate-fade-up" style={{ animationDelay: '180ms' }}>
       <svg
         viewBox="0 0 460 220"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto drop-shadow-2xl"
+        className="w-full h-auto max-h-[210px] drop-shadow-2xl"
         aria-hidden="true"
       >
         <defs>
@@ -106,3 +106,4 @@ const AuthHeroIllustration = () => {
 };
 
 export default AuthHeroIllustration;
+
