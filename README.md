@@ -163,6 +163,15 @@ Genuine development activities completed using the **CodeZero AI IDE (`frigga.co
 ### Dashboard
 ![JobTrack Dashboard](screenshots/dashboard.png)
 
+### Interviews & Follow-ups Calendar
+![Interviews and Follow-ups Calendar](screenshots/interviews.jpg)
+
+### AI Career Tools
+![AI Career Tools](screenshots/ai-tools.jpg)
+
+### Profile & Settings
+![Profile and Settings](screenshots/profile.jpg)
+
 ### Add Application Modal
 ![Add Application Modal](screenshots/add-modal.jpg)
 
