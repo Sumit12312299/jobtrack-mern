@@ -8,6 +8,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import AuthHeroIllustration from './AuthHeroIllustration';
 
 const FEATURES = [
   {
@@ -98,6 +99,9 @@ const AuthLayout = ({ title, subtitle, children }) => {
               </div>
             ))}
           </div>
+
+          {/* Custom Inline SVG Pipeline & Analytics Preview */}
+          <AuthHeroIllustration />
         </div>
 
         {/* Footer note */}
@@ -149,3 +153,4 @@ const AuthLayout = ({ title, subtitle, children }) => {
 };
 
 export default AuthLayout;
+
