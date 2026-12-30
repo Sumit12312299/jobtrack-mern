@@ -55,21 +55,21 @@ const StatsCards = ({ stats, activeStatus, onSelectStatus }) => {
             type="button"
             onClick={() => onSelectStatus(filterValue)}
             style={{ animationDelay: `${index * 60}ms` }}
-            className={`animate-fade-up text-left p-4 rounded-2xl bg-white border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] shadow-xs cursor-pointer ${
+            className={`animate-fade-up text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] shadow-xs cursor-pointer ${
               isActive
                 ? 'border-indigo-500 ring-2 ring-indigo-500/15'
-                : `border-slate-200 ${accent}`
+                : `border-slate-200 dark:border-slate-800 ${accent}`
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-200 ${iconBg}`}>
                 <Icon className="w-4.5 h-4.5" />
               </div>
-              <span className="text-2xl font-bold text-slate-900 tabular-nums">
+              <span className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
                 <CountUp value={stats[key] ?? 0} />
               </span>
             </div>
-            <p className="mt-3 text-xs sm:text-sm font-medium text-slate-600 truncate">
+            <p className="mt-3 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 truncate">
               {label}
             </p>
           </button>

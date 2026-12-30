@@ -202,15 +202,15 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Navbar />
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
+      <Navbar applications={applications} onSelectFollowUp={handleOpenEdit} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {/* Header Row */}
         <div className="animate-fade-up flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">Dashboard</h2>
-            <p className="text-sm text-slate-500 mt-0.5">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Dashboard</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
               Track, search, and update all your job applications in one place.
             </p>
           </div>
@@ -218,7 +218,7 @@ const Dashboard = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={downloadCsv}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-xs transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 shadow-xs transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Export CSV
@@ -257,7 +257,7 @@ const Dashboard = () => {
         {/* Search & Filter Toolbar */}
         <div
           style={{ animationDelay: '340ms' }}
-          className="animate-fade-up bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row gap-3"
+          className="animate-fade-up bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs flex flex-col md:flex-row gap-3"
         >
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -266,7 +266,7 @@ const Dashboard = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by company, role, or location..."
-              className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
             />
           </div>
 
@@ -275,7 +275,7 @@ const Dashboard = () => {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by status"
-              className="flex-1 sm:flex-none px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="flex-1 sm:flex-none px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
             >
               {STATUS_FILTERS.map((s) => (
                 <option key={s} value={s}>
@@ -288,7 +288,7 @@ const Dashboard = () => {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               aria-label="Sort applications"
-              className="flex-1 sm:flex-none px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="flex-1 sm:flex-none px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
@@ -343,11 +343,11 @@ const Dashboard = () => {
         ) : (
           <>
             {/* Desktop Table */}
-            <div className="animate-fade-up hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div className="animate-fade-up hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       <th className="py-3.5 px-5">Company &amp; Role</th>
                       <th className="py-3.5 px-5">Salary</th>
                       <th className="py-3.5 px-5">Applied Date</th>
@@ -355,25 +355,25 @@ const Dashboard = () => {
                       <th className="py-3.5 px-5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {applications.map((app) => (
-                      <tr key={app._id} className="hover:bg-slate-50/70 transition-colors">
+                      <tr key={app._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                         <td className="py-4 px-5">
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-slate-900">{app.company}</span>
+                            <span className="font-semibold text-slate-900 dark:text-white">{app.company}</span>
                             {app.jobUrl && (
                               <a
                                 href={app.jobUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-slate-400 hover:text-indigo-600"
+                                className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"
                                 title="Open job posting"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
                               </a>
                             )}
                           </div>
-                          <div className="text-sm text-slate-600 mt-0.5">{app.role}</div>
+                          <div className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">{app.role}</div>
                           {app.location && (
                             <div className="inline-flex items-center gap-1 text-xs text-slate-400 mt-1">
                               <MapPin className="w-3 h-3" />
@@ -381,10 +381,10 @@ const Dashboard = () => {
                             </div>
                           )}
                         </td>
-                        <td className="py-4 px-5 text-sm text-slate-700">
+                        <td className="py-4 px-5 text-sm text-slate-700 dark:text-slate-300">
                           {app.salary || <span className="text-slate-400">—</span>}
                         </td>
-                        <td className="py-4 px-5 text-sm text-slate-600 whitespace-nowrap">
+                        <td className="py-4 px-5 text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">
                           {formatDate(app.appliedDate)}
                         </td>
                         <td className="py-4 px-5">
@@ -392,7 +392,7 @@ const Dashboard = () => {
                             value={app.status}
                             onChange={(e) => handleQuickStatusChange(app, e.target.value)}
                             aria-label={`Change status for ${app.company}`}
-                            className="text-xs font-semibold rounded-full px-2.5 py-1 border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                            className="text-xs font-semibold rounded-full px-2.5 py-1 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
                           >
                             {['Applied', 'Interview', 'Selected', 'Rejected'].map((s) => (
                               <option key={s} value={s}>
@@ -431,24 +431,24 @@ const Dashboard = () => {
               {applications.map((app) => (
                 <div
                   key={app._id}
-                  className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3"
+                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h3 className="font-semibold text-slate-900 truncate">{app.company}</h3>
+                        <h3 className="font-semibold text-slate-900 dark:text-white truncate">{app.company}</h3>
                         {app.jobUrl && (
                           <a
                             href={app.jobUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-slate-400 hover:text-indigo-600 shrink-0"
+                            className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 shrink-0"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         )}
                       </div>
-                      <p className="text-sm text-slate-600 truncate">{app.role}</p>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 truncate">{app.role}</p>
                     </div>
                     <StatusBadge status={app.status} />
                   </div>

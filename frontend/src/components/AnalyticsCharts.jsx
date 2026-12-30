@@ -61,15 +61,15 @@ const AnalyticsCharts = ({ stats, applications, isFiltered = false, filterLabel 
       {/* Status Breakdown Donut Chart */}
       <div
         style={{ animationDelay: '220ms' }}
-        className="animate-fade-up bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-shadow duration-200 hover:shadow-md"
+        className="animate-fade-up bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs transition-shadow duration-200 hover:shadow-md"
       >
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
             <PieChartIcon className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">Status Breakdown</h3>
-            <p className="text-xs text-slate-500">Distribution across pipeline stages</p>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Status Breakdown</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Distribution across pipeline stages</p>
           </div>
         </div>
 
@@ -106,16 +106,16 @@ const AnalyticsCharts = ({ stats, applications, isFiltered = false, filterLabel 
       {/* Applications Over Time Bar Chart */}
       <div
         style={{ animationDelay: '300ms' }}
-        className="animate-fade-up bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-shadow duration-200 hover:shadow-md"
+        className="animate-fade-up bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs transition-shadow duration-200 hover:shadow-md"
       >
         <div className="flex items-start justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
               <BarChart3 className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">Applications by Month</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Applications by Month</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {isFiltered ? 'Reflecting active search / status filter' : 'All applications (up to last 6 months)'}
               </p>
             </div>
