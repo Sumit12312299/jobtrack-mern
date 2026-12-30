@@ -32,16 +32,16 @@ const AuthLayout = ({ title, subtitle, children }) => {
         )}
       </button>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-5 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center lg:h-full">
+      <div className="relative z-10 w-full px-6 sm:px-10 lg:px-12 xl:px-16 py-5 lg:py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center lg:h-full">
         {/* Left Hero Column (Desktop) */}
-        <section className="hidden lg:flex lg:col-span-7 flex-col justify-between h-full py-3">
+        <section className="hidden lg:flex lg:col-span-7 xl:col-span-7 flex-col justify-between h-full py-1">
           {/* Brand Header */}
-          <div className="flex items-center gap-3 animate-fade-up shrink-0">
-            <div className="w-11 h-11 rounded-xl bg-[#0b63e5] text-white flex items-center justify-center shadow-md shadow-blue-500/25">
-              <Briefcase className="w-6 h-6" />
+          <div className="flex items-center gap-3.5 animate-fade-up shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#0b63e5] text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
+              <Briefcase className="w-6.5 h-6.5" />
             </div>
             <div>
-              <div className="text-2xl font-extrabold tracking-tight leading-none">
+              <div className="text-[28px] font-extrabold tracking-tight leading-none">
                 <span className="text-slate-900 dark:text-white">Job</span>
                 <span className="text-[#0b63e5]">Track</span>
               </div>
@@ -52,13 +52,23 @@ const AuthLayout = ({ title, subtitle, children }) => {
           </div>
 
           {/* Illustration + Floating Stat Cards */}
-          <div className="relative flex-1 flex items-center justify-center min-h-0 my-1">
-            <div className="relative w-full max-w-[540px] xl:max-w-[600px]">
+          <div className="relative flex-1 flex items-center justify-start min-h-0 -my-2">
+            <div className="relative w-full max-w-[660px] xl:max-w-[740px]">
               {/* Developer Illustration */}
               <img
                 src="/auth-illustration.jpg"
                 alt="Developer tracking job applications on a laptop"
-                className={`w-full h-auto max-h-[430px] object-contain mx-auto select-none transition-all ${
+                style={
+                  darkMode
+                    ? undefined
+                    : {
+                        WebkitMaskImage:
+                          'radial-gradient(ellipse 88% 88% at 50% 55%, #000 72%, transparent 100%)',
+                        maskImage:
+                          'radial-gradient(ellipse 88% 88% at 50% 55%, #000 72%, transparent 100%)',
+                      }
+                }
+                className={`w-full h-auto max-h-[500px] xl:max-h-[540px] object-contain mx-auto select-none transition-all ${
                   darkMode
                     ? 'rounded-3xl ring-1 ring-slate-700/60 shadow-2xl'
                     : 'mix-blend-multiply'
@@ -68,20 +78,20 @@ const AuthLayout = ({ title, subtitle, children }) => {
               {/* Floating Card 1: Job Applications */}
               <div
                 style={{ animationDelay: '100ms' }}
-                className="animate-fade-up hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/8 absolute top-[8%] left-[2%] -rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
+                className="animate-fade-up hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/10 absolute top-[12%] left-[1%] -rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
               >
-                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center shrink-0">
-                  <Briefcase className="w-4.5 h-4.5" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center shrink-0">
+                  <Briefcase className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
                     Job Applications
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-lg font-extrabold text-slate-900 dark:text-white leading-none">
+                    <span className="text-xl font-extrabold text-slate-900 dark:text-white leading-none">
                       12
                     </span>
-                    <span className="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
+                    <span className="w-4.5 h-4.5 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
                       <ArrowRight className="w-2.5 h-2.5" />
                     </span>
                   </div>
@@ -91,20 +101,20 @@ const AuthLayout = ({ title, subtitle, children }) => {
               {/* Floating Card 2: Interviews */}
               <div
                 style={{ animationDelay: '220ms' }}
-                className="animate-fade-up hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/8 absolute top-[2%] left-[44%] rotate-3 hover:rotate-0 hover:scale-105 transition-transform duration-300"
+                className="animate-fade-up hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-blue-100 dark:border-slate-700 shadow-lg shadow-blue-900/10 absolute top-[3%] left-[38%] rotate-3 hover:rotate-0 hover:scale-105 transition-transform duration-300"
               >
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-[#0b63e5] dark:text-indigo-400 flex items-center justify-center shrink-0">
-                  <Calendar className="w-4.5 h-4.5" />
+                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-[#0b63e5] dark:text-indigo-400 flex items-center justify-center shrink-0">
+                  <Calendar className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
                     Interviews
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-lg font-extrabold text-slate-900 dark:text-white leading-none">
+                    <span className="text-xl font-extrabold text-slate-900 dark:text-white leading-none">
                       3
                     </span>
-                    <span className="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
+                    <span className="w-4.5 h-4.5 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
                       <ArrowRight className="w-2.5 h-2.5" />
                     </span>
                   </div>
@@ -114,20 +124,20 @@ const AuthLayout = ({ title, subtitle, children }) => {
               {/* Floating Card 3: Offers */}
               <div
                 style={{ animationDelay: '340ms' }}
-                className="animate-fade-up hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-amber-100 dark:border-slate-700 shadow-lg shadow-blue-900/8 absolute top-[18%] right-[1%] rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
+                className="animate-fade-up hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-amber-100 dark:border-slate-700 shadow-lg shadow-blue-900/10 absolute top-[17%] right-[2%] rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300"
               >
-                <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
-                  <Trophy className="w-4.5 h-4.5" />
+                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                  <Trophy className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-tight whitespace-nowrap">
                     Offers
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-lg font-extrabold text-slate-900 dark:text-white leading-none">
+                    <span className="text-xl font-extrabold text-slate-900 dark:text-white leading-none">
                       1
                     </span>
-                    <span className="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
+                    <span className="w-4.5 h-4.5 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#0b63e5] dark:text-blue-400 flex items-center justify-center">
                       <ArrowRight className="w-2.5 h-2.5" />
                     </span>
                   </div>
@@ -138,7 +148,7 @@ const AuthLayout = ({ title, subtitle, children }) => {
 
           {/* Bottom Tagline */}
           <div className="animate-fade-up shrink-0 pb-1" style={{ animationDelay: '160ms' }}>
-            <h2 className="text-3xl xl:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            <h2 className="text-3xl xl:text-[42px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
               Your Career Journey,
               <br />
               Now{' '}
@@ -163,7 +173,7 @@ const AuthLayout = ({ title, subtitle, children }) => {
         </section>
 
         {/* Right Form Column */}
-        <main className="lg:col-span-5 flex flex-col items-center justify-center w-full">
+        <main className="lg:col-span-5 xl:col-span-5 flex flex-col items-center lg:items-end justify-center w-full lg:pr-4 xl:pr-8">
           {/* Mobile Brand Header */}
           <div className="lg:hidden flex items-center gap-2.5 mb-5">
             <div className="w-10 h-10 rounded-xl bg-[#0b63e5] text-white flex items-center justify-center shadow-md shadow-blue-500/25">
@@ -180,7 +190,7 @@ const AuthLayout = ({ title, subtitle, children }) => {
             </div>
           </div>
 
-          <div className="w-full max-w-[420px] animate-modal-in bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-blue-950/8 dark:shadow-black/40 border border-slate-200/70 dark:border-slate-800 p-7 sm:p-9">
+          <div className="w-full max-w-[440px] animate-modal-in bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-blue-950/8 dark:shadow-black/40 border border-slate-200/70 dark:border-slate-800 p-7 sm:p-10">
             <div className="text-center mb-6">
               <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-white">
                 {title}
