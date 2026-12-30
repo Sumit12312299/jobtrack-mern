@@ -83,6 +83,20 @@
   .animate-float-slow-reverse {
     animation: floatSlow 11s ease-in-out infinite reverse;
   }
+
+  .bg-dashboard-grid {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.12), transparent 70%),
+      radial-gradient(rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+  }
+
+  .dark .bg-dashboard-grid {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 70%),
+      radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
