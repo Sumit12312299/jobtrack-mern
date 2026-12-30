@@ -100,6 +100,13 @@ npm run dev
 
 Frontend runs at `http://localhost:5173`.
 
+## Demo Account
+
+Click **"Try Demo Account"** on the Login page, or sign in with:
+
+- **Email:** `demo@jobtrack.app`
+- **Password:** `DemoUser123`
+
 ## API Endpoints
 
 ### Health
