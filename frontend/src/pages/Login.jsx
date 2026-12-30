@@ -28,8 +28,10 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="relative overflow-hidden min-h-screen bg-gradient-to-br from-indigo-50 via-white to-slate-100 flex items-center justify-center p-4">
+      <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-indigo-200/40 blur-3xl animate-float-slow" />
+      <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-blue-200/40 blur-3xl animate-float-slow-reverse" />
+      <div className="relative z-10 w-full max-w-md animate-modal-in">
         <div className="flex flex-col items-center mb-8">
           <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md mb-3">
             <Briefcase className="w-6 h-6" />

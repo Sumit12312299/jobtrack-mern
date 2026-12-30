@@ -59,7 +59,10 @@ const AnalyticsCharts = ({ stats, applications, isFiltered = false, filterLabel 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {/* Status Breakdown Donut Chart */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+      <div
+        style={{ animationDelay: '220ms' }}
+        className="animate-fade-up bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-shadow duration-200 hover:shadow-md"
+      >
         <div className="flex items-center gap-2 mb-4">
           <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
             <PieChartIcon className="w-4 h-4" />
@@ -101,7 +104,10 @@ const AnalyticsCharts = ({ stats, applications, isFiltered = false, filterLabel 
       </div>
 
       {/* Applications Over Time Bar Chart */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+      <div
+        style={{ animationDelay: '300ms' }}
+        className="animate-fade-up bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-shadow duration-200 hover:shadow-md"
+      >
         <div className="flex items-start justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">

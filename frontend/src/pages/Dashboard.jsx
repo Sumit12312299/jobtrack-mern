@@ -5,7 +5,6 @@ import {
   Download,
   ExternalLink,
   IndianRupee,
-  Loader2,
   MapPin,
   Pencil,
   Plus,
@@ -208,7 +207,7 @@ const Dashboard = () => {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="animate-fade-up flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">Dashboard</h2>
             <p className="text-sm text-slate-500 mt-0.5">
@@ -219,14 +218,14 @@ const Dashboard = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={downloadCsv}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-xs transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Export CSV
             </button>
             <button
               onClick={handleOpenAdd}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add Application
@@ -256,7 +255,10 @@ const Dashboard = () => {
         />
 
         {/* Search & Filter Toolbar */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row gap-3">
+        <div
+          style={{ animationDelay: '340ms' }}
+          className="animate-fade-up bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row gap-3"
+        >
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -304,9 +306,18 @@ const Dashboard = () => {
 
         {/* Applications List */}
         {loading ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 flex flex-col items-center justify-center gap-3 text-slate-500">
-            <Loader2 className="w-7 h-7 animate-spin text-indigo-600" />
-            <p className="text-sm font-medium">Loading applications...</p>
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden divide-y divide-slate-100">
+            {[0, 1, 2, 3].map((row) => (
+              <div key={row} className="p-5 flex items-center justify-between gap-4">
+                <div className="space-y-2 flex-1">
+                  <div className="h-4 w-40 rounded-md animate-shimmer" />
+                  <div className="h-3 w-28 rounded-md animate-shimmer" />
+                </div>
+                <div className="hidden sm:block h-4 w-20 rounded-md animate-shimmer" />
+                <div className="hidden sm:block h-4 w-24 rounded-md animate-shimmer" />
+                <div className="h-7 w-24 rounded-full animate-shimmer" />
+              </div>
+            ))}
           </div>
         ) : applications.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 border-dashed p-12 flex flex-col items-center justify-center text-center">
@@ -332,7 +343,7 @@ const Dashboard = () => {
         ) : (
           <>
             {/* Desktop Table */}
-            <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div className="animate-fade-up hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>

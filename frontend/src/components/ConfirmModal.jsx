@@ -4,8 +4,8 @@ const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel, loading }) 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-slate-200 p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-backdrop-in">
+      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-slate-200 p-6 animate-modal-in">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5" />
